@@ -1,0 +1,491 @@
+:root {
+  --bg: #efe5d5;
+  --panel: #f6efe2;
+  --panel-border: #c6a97d;
+  --ink: #3b2c1d;
+  --muted: #77614a;
+  --accent: #8e5f2e;
+  --accent-strong: #6c451d;
+  --sea: #cedfef;
+  --sea-border: #8ab0da;
+  --success: #ccebc1;
+  --danger: #efd2c9;
+  --chip: #fff6d9;
+  --shadow: rgba(59, 44, 29, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.45), transparent 34%),
+    linear-gradient(180deg, #ecdfca 0%, var(--bg) 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.app-card {
+  width: min(100%, 960px);
+  background: var(--panel);
+  border: 2px solid var(--panel-border);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px var(--shadow);
+  padding: 24px;
+}
+
+.topbar,
+.panel-head,
+.tabs,
+.controls,
+.action-row,
+.dialog-head {
+  display: flex;
+  align-items: center;
+}
+
+.topbar,
+.panel-head {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow,
+.panel-label,
+.status-label,
+.hint-text,
+.message-line {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eyebrow,
+.panel-label,
+.status-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+}
+
+h1,
+h2 {
+  margin: 6px 0 0;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+.tabs {
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.tab,
+.ghost-button,
+.secondary-button,
+.action-row button,
+.icon-button,
+.friend-action,
+.claim-button,
+.recipe-button,
+.stake-control button {
+  border: 2px solid var(--panel-border);
+  background: #fff8ed;
+  color: var(--ink);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.tab,
+.ghost-button,
+.secondary-button,
+.action-row button,
+.friend-action,
+.claim-button,
+.recipe-button {
+  padding: 10px 14px;
+}
+
+.tab.is-active {
+  background: var(--chip);
+  border-color: var(--accent);
+}
+
+.panel {
+  display: none;
+}
+
+.panel.is-active {
+  display: block;
+}
+
+.reward-strip,
+.treasure-board,
+.status-box,
+.inventory-grid,
+.recipes-list,
+.friends-list,
+.messages-list {
+  margin-top: 16px;
+}
+
+.reward-preview,
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 12px;
+}
+
+.reward-chip,
+.inventory-card,
+.recipe-card,
+.friend-card,
+.message-card,
+.status-box,
+.resource-card,
+.stake-control {
+  background: #fff9f0;
+  border: 2px solid var(--panel-border);
+  border-radius: 18px;
+}
+
+.reward-chip,
+.inventory-card {
+  padding: 12px;
+}
+
+.reward-chip {
+  text-align: center;
+}
+
+.reward-icon,
+.inventory-icon,
+.chest-icon {
+  display: block;
+  font-size: 1.8rem;
+}
+
+.treasure-board {
+  background: var(--sea);
+  border: 2px solid var(--sea-border);
+  border-radius: 22px;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  min-height: 360px;
+}
+
+.chest-card {
+  position: relative;
+  border: 2px dashed rgba(108, 69, 29, 0.25);
+  border-radius: 18px;
+  background: rgba(255, 251, 242, 0.7);
+  min-height: 94px;
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.chest-card.is-opened {
+  background: #fff8e6;
+  border-style: solid;
+}
+
+.chest-card.is-disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.chest-slot {
+  position: absolute;
+  inset: 8px auto auto 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.chest-title {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.chest-result {
+  margin: 10px 0 0;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.status-box,
+.controls,
+.action-row,
+.recipe-row,
+.friend-row,
+.message-row {
+  gap: 12px;
+}
+
+.status-box,
+.controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+
+.status-box {
+  padding: 14px 16px;
+}
+
+.countdown-block {
+  text-align: right;
+}
+
+.status-text {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.controls {
+  margin-top: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.resource-card,
+.stake-control {
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.resource-name {
+  color: var(--muted);
+}
+
+.stake-control button {
+  width: 38px;
+  height: 38px;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.action-row {
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.action-row button:first-child {
+  background: var(--chip);
+  border-color: var(--accent);
+}
+
+.secondary-button,
+.ghost-button,
+.icon-button {
+  background: transparent;
+}
+
+.message-line {
+  margin-top: 14px;
+  min-height: 1.4em;
+}
+
+.recipe-card,
+.friend-card,
+.message-card {
+  padding: 16px;
+}
+
+.recipe-card + .recipe-card,
+.friend-card + .friend-card,
+.message-card + .message-card {
+  margin-top: 12px;
+}
+
+.recipe-row,
+.friend-row,
+.message-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recipe-ingredients,
+.friend-meta,
+.message-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.item-pill {
+  background: var(--chip);
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: var(--accent-strong);
+}
+
+.recipe-button,
+.friend-action,
+.claim-button {
+  white-space: nowrap;
+}
+
+.friend-card.is-offline {
+  opacity: 0.82;
+}
+
+.search-input {
+  width: min(260px, 100%);
+  border-radius: 999px;
+  border: 2px solid var(--panel-border);
+  background: #fffdf8;
+  padding: 10px 14px;
+}
+
+.dialog-card {
+  width: min(100%, 520px);
+  border: 2px solid var(--panel-border);
+  border-radius: 22px;
+  padding: 0;
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+.dialog-card::backdrop {
+  background: rgba(59, 44, 29, 0.4);
+}
+
+.dialog-card form {
+  padding: 20px;
+}
+
+.dialog-head {
+  justify-content: space-between;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  font-size: 1.5rem;
+}
+
+.help-list {
+  margin: 18px 0 0;
+  padding-left: 20px;
+  color: var(--ink);
+}
+
+.help-list li + li {
+  margin-top: 10px;
+}
+
+.purchase-dialog form {
+  padding: 20px;
+}
+
+.purchase-card {
+  margin-top: 16px;
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff8e6 0%, #fff2d1 100%);
+  padding: 18px;
+}
+
+.purchase-items,
+.purchase-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.purchase-items {
+  margin-top: 12px;
+}
+
+.purchase-price {
+  margin-top: 16px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.purchase-actions {
+  margin-top: 18px;
+}
+
+.purchase-actions button:first-child {
+  background: var(--chip);
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  padding: 10px 16px;
+}
+
+@media (max-width: 760px) {
+  .app-card {
+    padding: 18px;
+  }
+
+  .status-box,
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-block {
+    text-align: left;
+  }
+
+  .treasure-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar,
+  .panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .treasure-board {
+    grid-template-columns: 1fr;
+  }
+
+  .action-row,
+  .tabs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .recipe-row,
+  .friend-row,
+  .message-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

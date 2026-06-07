@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>藏宝图玩法原型</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="app-card">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SA 1.26.0</p>
+          <h1>藏宝图</h1>
+        </div>
+        <button id="help-button" class="ghost-button" type="button">玩法说明</button>
+      </header>
+
+      <nav class="tabs" aria-label="藏宝图菜单">
+        <button class="tab is-active" data-tab="treasure" type="button">寻宝</button>
+        <button class="tab" data-tab="exchange" type="button">兑换</button>
+        <button class="tab" data-tab="friends" type="button">好友</button>
+        <button class="tab" data-tab="messages" type="button">消息</button>
+      </nav>
+
+      <section id="panel-treasure" class="panel is-active" aria-labelledby="treasure-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">普通宝图</p>
+            <h2 id="treasure-title">寻宝</h2>
+          </div>
+          <button id="searching-log-button" class="ghost-button" type="button">事件记录</button>
+        </div>
+
+        <div class="reward-strip">
+          <div id="reward-preview" class="reward-preview"></div>
+        </div>
+
+        <div id="treasure-board" class="treasure-board"></div>
+
+        <div class="status-box">
+          <div>
+            <p class="status-label">当前状态</p>
+            <p id="status-text" class="status-text">等待开图</p>
+          </div>
+          <div class="countdown-block">
+            <span class="status-label">倒计时</span>
+            <strong id="countdown-text">--:--</strong>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="resource-card">
+            <span class="resource-name">钥匙</span>
+            <strong id="keys-count">0</strong>
+          </div>
+          <div class="stake-control">
+            <button id="stake-prev" type="button" aria-label="降低消耗">‹</button>
+            <div>
+              <span class="status-label">每次消耗</span>
+              <strong id="stake-text">3 把钥匙</strong>
+            </div>
+            <button id="stake-next" type="button" aria-label="提高消耗">›</button>
+          </div>
+          <div class="resource-card">
+            <span class="resource-name">漂流瓶</span>
+            <strong id="bottle-count">0</strong>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="open-chest-button" type="button">随机开宝箱</button>
+          <button id="refresh-map-button" class="secondary-button" type="button">漂流瓶刷新</button>
+          <button id="accelerate-button" class="secondary-button" type="button">加速 30 分钟</button>
+        </div>
+
+        <p id="treasure-message" class="message-line">点击宝箱或使用随机开宝箱开始寻宝。</p>
+      </section>
+
+      <section id="panel-exchange" class="panel" aria-labelledby="exchange-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">活动兑换</p>
+            <h2 id="exchange-title">兑换商店</h2>
+          </div>
+          <p class="hint-text">今天剩余赠送次数 <span id="gift-remaining">0</span>/8</p>
+        </div>
+
+        <div id="inventory-grid" class="inventory-grid"></div>
+        <div id="recipes-list" class="recipes-list"></div>
+      </section>
+
+      <section id="panel-friends" class="panel" aria-labelledby="friends-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">社交</p>
+            <h2 id="friends-title">好友</h2>
+          </div>
+          <input id="friend-search" class="search-input" type="search" placeholder="搜索好友">
+        </div>
+
+        <div id="friends-list" class="friends-list"></div>
+      </section>
+
+      <section id="panel-messages" class="panel" aria-labelledby="messages-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">收件箱</p>
+            <h2 id="messages-title">消息</h2>
+          </div>
+          <p class="hint-text">今日领取上限 <span id="claim-remaining">0</span>/5</p>
+        </div>
+
+        <div id="messages-list" class="messages-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="help-dialog" class="dialog-card">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2>玩法说明</h2>
+        <button class="icon-button" type="submit">×</button>
+      </div>
+      <ol class="help-list">
+        <li>开宝箱会消耗钥匙，掉落兑换材料、金币或炸弹。</li>
+        <li>当前地图所有宝箱开完后，会进入寻找新藏宝图的倒计时。</li>
+        <li>漂流瓶可以立即刷新一张新图，加速按钮会缩短倒计时。</li>
+        <li>兑换页可以把收集到的材料换成活动积分，好友页支持赠送炸弹。</li>
+        <li>消息页可以领取好友赠礼，也会记录别人从你的宝图拿走了什么。</li>
+      </ol>
+    </form>
+  </dialog>
+
+  <dialog id="purchase-dialog" class="dialog-card purchase-dialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2>补给礼包</h2>
+        <button class="icon-button" type="submit">×</button>
+      </div>
+      <p id="purchase-copy" class="message-line">当前资源不足，购买后可继续刚才的操作。</p>
+      <article class="purchase-card">
+        <p class="panel-label">限时组合道具</p>
+        <div class="purchase-items">
+          <span class="item-pill">钥匙 x20</span>
+          <span class="item-pill">漂流瓶 x2</span>
+        </div>
+        <div class="purchase-price">$3.99</div>
+      </article>
+      <div class="purchase-actions">
+        <button id="purchase-confirm" type="button">立即支付</button>
+        <button class="ghost-button" type="submit">稍后再说</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./treasure-map.js"></script>
+</body>
+</html>
